@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Natal</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cor-vermelho: #C93333;
+            --cor-verde: #005C29;
+            --cor-ouro: #FFD700;
+            --cor-neve: #ffffff;
+
+            --fonte-titulo: 'Mountains of Christmas', cursive;
+            --fonte-texto: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fonte-texto);
+            background-image: url('https://img.cdndsgni.com/preview/11691667.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-family: var(--fonte-titulo);
+            font-size: 3rem;
+            color: var(--cor-vermelho);
+            text-shadow: 3px 3px 5px var(--cor-verde);
+            margin-bottom: 30px;
+        }
+
+        /* GRID DOS CARDS */
+        #cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+            padding: 10px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* CARD */
+        .card {
+            background: var(--cor-neve);
+            border: 3px solid var(--cor-vermelho);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        .card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid var(--cor-verde);
+        }
+
+        .card p {
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .preco {
+            color: var(--cor-verde);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+    </style>
+</head>
+<body>
+    
+    <h1>Loja de Natal</h1>
+
+    <div id="cards">
+
+        <!-- CARD 1 -->
+        <div class="card">
+            <p>Chocotone Bauducco Maxi Mousse</p>
+            <img src="https://lojabauducco.vtexassets.com/arquivos/ids/160695/40004031_Chocottone-Maxi-Mousse-450g_2.jpg?v=638930475375170000">
+            <p class="preco">R$ 40,00</p>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="card">
+            <p>Panettone Bauducco Tradicional</p>
+            <img src="https://lojabauducco.vtexassets.com/arquivos/ids/159320-800-auto?v=638633329910230000&width=800&height=auto&aspect=true">
+            <p class="preco">R$ 32,00</p>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="card">
+            <p>Chocotone Gotas Hershey's</p>
+            <img src="https://images.tcdn.com.br/img/img_prod/746520/gotas_chocolate_forneavel_chipshow_essencia_panettone_forma_panettone_500g_5803737_2_e58b35c0f42b261b4cf3bc40482e953b.jpg">
+            <p class="preco">R$ 45,00</p>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="card">
+            <p>Panetone Cacau Show Trufado</p>
+            <img src="https://http2.mlstatic.com/D_657078-MLA96402112835_102025-C.jpg">
+            <p class="preco">R$ 59,90</p>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="card">
+            <p>Chocotone Nutella</p>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS42I4WdRRCfYzoecpRfjfHF79HHRxCxmZe5Q&s">
+            <p class="preco">R$ 69,90</p>
+        </div>
+
+        <!-- CARD 6 -->
+        <div class="card">
+            <p>Panetone Bauducco Trufado</p>
+            <img src="https://lojabauducco.vtexassets.com/arquivos/ids/160803/40004030_Chocottone-Maxi-Trufa-450g_1.jpg?v=638981360257330000">
+            <p class="preco">R$ 49,90</p>
+        </div>
+
+        <!-- CARD 7 -->
+        <div class="card">
+            <p>Chocotone M&M's</p>
+            <img src="https://m.media-amazon.com/images/I/71ObcbiNtmL._AC_UF894,1000_QL80_.jpg">
+            <p class="preco">R$ 47,50</p>
+        </div>
+
+        <!-- CARD 8 -->
+        <div class="card">
+            <p>Panetone com Frutas Premium</p>
+            <img src="https://docemalu.vtexassets.com/arquivos/ids/5356882-800-auto?v=638617675510600000&width=800&height=auto&aspect=true">
+            <p class="preco">R$ 55,00</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

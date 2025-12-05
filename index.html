@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magia do Natal: Conteúdo e Contagem Regressiva</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ------------------------------- */
+/* VARIÁVEIS E RESET (MANTIDO)     */
+/* ------------------------------- */
+:root {
+    --cor-vermelho: #C93333; /* Vermelho Principal */
+    --cor-verde: #005C29;    /* Verde Principal */
+    --cor-ouro: #FFD700;     /* Ouro (Dourado) */
+    --cor-neve: #F0F8FF;     /* Branco-Neve */
+    --cor-sombra: rgba(0, 0, 0, 0.4);
+
+    --fonte-titulo: 'Mountains of Christmas', cursive;
+    --fonte-texto: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ------------------------------- */
+/* BODY (Fundo com Neve)           */
+/* ------------------------------- */
+body {
+    min-height: 100vh;
+    font-family: var(--fonte-texto);
+    color: #333;
+    line-height: 1.6;
+    background-color: #E0EBF5; /* Cor de fundo suave */
+    background-image: url('https://img.cdndsgni.com/preview/11691667.jpg'); /* Imagem de Fundo */
+    background-size: cover;
+    background-position: center top;
+    background-attachment: fixed;
+    padding-bottom: 50px; /* Espaço para o rodapé fixo */
+}
+
+/* ------------------------------- */
+/* HEADER (Barra de Navegação Fixa)*/
+/* ------------------------------- */
+.main-header {
+    background: linear-gradient(180deg, var(--cor-vermelho), #A82C2C);
+    padding: 20px 5%;
+    box-shadow: 0 4px 10px var(--cor-sombra);
+    color: var(--cor-neve);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky; /* Fixa o header no topo */
+    top: 0;
+    z-index: 1000;
+}
+
+.header-branding {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.header-branding h1 {
+    font-family: var(--fonte-titulo);
+    font-size: 2.5rem;
+    color: var(--cor-ouro);
+    text-shadow: 1px 1px 3px var(--cor-verde);
+    margin-bottom: 5px;
+}
+
+.header-branding .subtitle {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--cor-neve);
+}
+
+.header-branding i {
+    font-size: 1.5rem;
+    color: var(--cor-ouro);
+    margin-bottom: 5px;
+}
+
+/* LINKS DE NAVEGAÇÃO */
+.main-nav {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.nav-button {
+    text-decoration: none;
+    background: var(--cor-verde);
+    padding: 10px 20px;
+    color: var(--cor-ouro);
+    border-radius: 25px; /* Botões mais arredondados */
+    border: 2px solid var(--cor-ouro);
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.nav-button:hover {
+    background: var(--cor-ouro);
+    color: var(--cor-vermelho);
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 4px 8px var(--cor-sombra);
+    border-color: var(--cor-vermelho);
+}
+
+/* ------------------------------- */
+/* SEÇÃO DE CONTAGEM REGRESSIVA    */
+/* ------------------------------- */
+.countdown-section {
+    text-align: center;
+    padding: 40px 20px;
+    margin: 30px auto;
+    max-width: 800px;
+    background: rgba(255, 255, 255, 0.9); /* Fundo semi-transparente */
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border: 3px dashed var(--cor-vermelho);
+}
+
+.countdown-section h2 {
+    font-family: var(--fonte-titulo);
+    font-size: 2rem;
+    color: var(--cor-vermelho);
+    margin-bottom: 15px;
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.timer-unit {
+    background: var(--cor-verde);
+    color: var(--cor-neve);
+    padding: 15px;
+    border-radius: 10px;
+    min-width: 100px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.timer-unit span {
+    display: block;
+    font-family: var(--fonte-titulo);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--cor-ouro);
+    margin-bottom: 5px;
+    line-height: 1;
+}
+
+/* ------------------------------- */
+/* CONTEÚDO PRINCIPAL (Main)       */
+/* ------------------------------- */
+.main-content {
+    display: flex;
+    justify-content: center;
+    padding: 20px 5%;
+}
+
+.content-card {
+    background: var(--cor-neve);
+    border: 1px solid #ddd;
+    border-left: 5px solid var(--cor-verde);
+    border-radius: 8px;
+    padding: 25px;
+    max-width: 600px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.content-card h3 {
+    font-family: var(--fonte-titulo);
+    color: var(--cor-vermelho);
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+}
+
+.read-more-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: var(--cor-ouro);
+    color: var(--cor-verde);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.read-more-button:hover {
+    background: #ffec85;
+}
+
+/* ------------------------------- */
+/* RODAPÉ (Footer)                 */
+/* ------------------------------- */
+.main-footer {
+    position: fixed; /* Rodapé Fixo na parte inferior */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--cor-verde);
+    color: var(--cor-ouro);
+    text-align: center;
+    padding: 10px 0;
+    font-size: 0.8rem;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.main-footer i {
+    color: var(--cor-ouro);
+}
+
+/* ------------------------------- */
+/* RESPONSIVIDADE                  */
+/* ------------------------------- */
+@media (max-width: 850px) {
+    .main-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    .header-branding {
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    .main-nav {
+        justify-content: center;
+        width: 100%;
+    }
+    .nav-button {
+        flex-grow: 1; /* Faz os botões preencherem o espaço */
+    }
+    .countdown-timer {
+        gap: 10px;
+    }
+    .timer-unit {
+        flex-basis: 40%; /* 2 unidades por linha em telas pequenas */
+        padding: 10px;
+    }
+    .timer-unit span {
+        font-size: 2rem;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-branding">
+            <i class="fas fa-sleigh"></i> <h1>Magia do Natal</h1>
+            <p class="subtitle">Descubra, explore e celebre a época mais mágica do ano!</p>
+        </div>
+        
+        <nav class="main-nav">
+            <a href="loja.html" class="nav-button">🎁 Loja de Presentes</a>
+            <a href="frase.html" class="nav-button">💬 Frases Natalinas</a>
+            <a href="curiosidade.html" class="nav-button">💡 Curiosidades</a>
+        </nav>
+    </header>
+
+    <section class="countdown-section">
+        <h2>Faltam...</h2>
+        <div id="countdown" class="countdown-timer">
+            <div class="timer-unit"><span id="days">00</span>Dias</div>
+            <div class="timer-unit"><span id="hours">00</span>Horas</div>
+            <div class="timer-unit"><span id="minutes">00</span>Minutos</div>
+            <div class="timer-unit"><span id="seconds">00</span>Segundos</div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 Sua Página de Natal. Todos os direitos reservados. <i class="fas fa-star"></i></p>
+    </footer>
+
+    <script>
+      // -------------------------------
+// JAVASCRIPT: Contagem Regressiva
+// -------------------------------
+
+function updateCountdown() {
+    // Define a data alvo: 25 de Dezembro do ano atual
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const christmas = new Date(currentYear, 11, 25); // Mês 11 é Dezembro (0-indexado)
+
+    // Se o Natal já passou neste ano, define a contagem regressiva para o próximo ano
+    if (now > christmas) {
+        christmas.setFullYear(currentYear + 1);
+    }
+
+    const totalSeconds = (christmas - now) / 1000;
+
+    // Calcula dias, horas, minutos e segundos
+    const days = Math.floor(totalSeconds / (3600 * 24));
+    const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = Math.floor(totalSeconds % 60);
+
+    // Formata para ter sempre dois dígitos (ex: 5 -> 05)
+    const format = (num) => String(num).padStart(2, '0');
+
+    // Atualiza o HTML
+    document.getElementById('days').textContent = format(days);
+    document.getElementById('hours').textContent = format(hours);
+    document.getElementById('minutes').textContent = format(minutes);
+    document.getElementById('seconds').textContent = format(seconds);
+}
+
+// Atualiza a contagem a cada segundo (1000ms)
+setInterval(updateCountdown, 1000);
+
+// Chama a função uma vez para carregar a contagem imediatamente
+updateCountdown();
+    </script>
+</body>
+</html>
